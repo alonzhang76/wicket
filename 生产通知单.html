@@ -198,7 +198,8 @@
             <!-- 备注区域 -->
             <div id="remarkArea" class="mt-2 hidden">
                 <p class="text-sm font-medium text-gray-700 mb-1">备注</p>
-                <textarea id="remarkInput" class="w-full p-2 border border-gray-300 rounded text-sm" rows="2" placeholder="请输入备注信息..."></textarea>
+                <div id="remarkView" class="text-sm text-white bg-red-600 px-3 py-2 rounded font-medium"></div>
+                <textarea id="remarkInput" class="w-full p-2 border border-gray-300 rounded text-sm hidden" rows="2" placeholder="请输入备注信息..."></textarea>
             </div>
             <table class="w-full border-collapse">
                 <thead>
@@ -343,6 +344,13 @@
             
             // 更新交货期提醒
             updateDeliveryAlert();
+            
+            // 设置备注信息
+            if (params.remark) {
+                document.getElementById('remarkArea').classList.remove('hidden');
+                document.getElementById('remarkView').textContent = params.remark;
+                document.getElementById('remarkInput').value = params.remark;
+            }
         }
         
         // 进入编辑模式
@@ -351,6 +359,10 @@
             
             // 显示备注区域
             document.getElementById('remarkArea').classList.remove('hidden');
+            
+            // 切换备注为编辑模式
+            document.getElementById('remarkView').classList.add('hidden');
+            document.getElementById('remarkInput').classList.remove('hidden');
             
             editableElements.forEach(el => {
                 // 保存原始值
@@ -415,6 +427,15 @@
                     el.textContent = input.value;
                 }
             });
+            
+            // 保存备注
+            const remarkInput = document.getElementById('remarkInput');
+            const remarkView = document.getElementById('remarkView');
+            if (!remarkInput.classList.contains('hidden')) {
+                remarkView.textContent = remarkInput.value;
+                remarkInput.classList.add('hidden');
+                remarkView.classList.remove('hidden');
+            }
             
             // 切换按钮显示
             document.getElementById('editBtn').classList.remove('hidden');
